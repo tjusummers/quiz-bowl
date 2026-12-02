@@ -32,6 +32,7 @@ export default function Layout() {
           <NavLink to="/quiz">Quiz</NavLink>
           <NavLink to="/review">Review</NavLink>
           <NavLink to="/progress">My progress</NavLink>
+          {auth.user?.isAdmin && <NavLink to="/admin">Admin</NavLink>}
           {auth.status === 'signedIn' && (
             <NavLink to="/progress" className="account-chip" title="Signed in">
               <span aria-hidden="true">👤</span> {auth.user.username}

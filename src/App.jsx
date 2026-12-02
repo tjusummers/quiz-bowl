@@ -7,6 +7,7 @@ import QuizPage from './pages/QuizPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import ProgressPage from './pages/ProgressPage.jsx';
+import AdminPage from './pages/AdminPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="review" element={<ReviewPage />} />
         <Route path="progress" element={<ProgressPage />} />
         <Route path="account" element={<AccountPage />} />
+        <Route path="admin" element={<AdminPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

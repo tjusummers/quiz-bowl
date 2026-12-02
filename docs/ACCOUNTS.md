@@ -46,8 +46,8 @@ Copy `.env.example` to `.env.local`, fill in the two values, and run `npm run de
 
 ## Forgotten passwords
 
-There is no email on the account, so students can't reset their own password. The site owner can set a new one
-in the Supabase **SQL Editor**:
+There is no email on the account, so students can't reset their own password. The easiest way is the site's
+**Admin** page: see [ADMIN.md](ADMIN.md) to set it up. Without it, the site owner can set a new one in the Supabase **SQL Editor**:
 
 ```sql
 update auth.users set encrypted_password = extensions.crypt('new-password-here', extensions.gen_salt('bf'))

@@ -26,6 +26,9 @@ Students can sign up with a username and password to save their progress to a da
 It is optional: without setup, progress stays in the browser. See [docs/ACCOUNTS.md](docs/ACCOUNTS.md) for the
 one-time setup.
 
+The site owner can manage student accounts (see progress, reset passwords, turn off or delete accounts) on the
+**Admin** page. See [docs/ADMIN.md](docs/ADMIN.md) to switch it on.
+
 ## Deploying
 
 `.github/workflows/deploy.yml` builds and tests every pull request, and deploys `main` to GitHub Pages.

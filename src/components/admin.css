@@ -1,0 +1,36 @@
+.admin-page { max-width: 1000px; }
+.admin-page button {
+  padding: 0.5rem 0.9rem; border-radius: 8px; border: none; cursor: pointer;
+  background: var(--accent); color: var(--surface); font: inherit;
+}
+.admin-page button.secondary { background: transparent; color: inherit; border: 1px solid var(--border); }
+.admin-page button.danger { background: var(--hard); }
+.admin-page button:disabled { opacity: 0.5; cursor: not-allowed; }
+.admin-page button.linklike {
+  background: none; color: var(--accent); padding: 0; border-radius: 0; font-weight: 600; text-decoration: underline;
+}
+.admin-page input {
+  font: inherit; padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); min-width: 0;
+}
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0; }
+.admin-toolbar input { flex: 1 1 200px; max-width: 320px; }
+.admin-flash { background: var(--easy-bg); color: var(--easy); padding: 0.5rem 0.75rem; border-radius: 8px; }
+.admin-table tr.is-disabled td { color: var(--muted); }
+.admin-table tr.is-open td { background: var(--accent-soft); }
+.admin-detail {
+  margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); scroll-margin-top: 1rem;
+}
+.admin-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.admin-detail-head h2 { margin: 0; }
+.admin-detail h3 { margin: 1rem 0 0.4rem; font-size: 1rem; }
+.tag {
+  display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 999px; font-size: 0.75rem;
+  background: var(--accent-soft); color: var(--accent);
+}
+.tag-off { background: var(--hard-bg); color: var(--hard); }
+.admin-reset, .admin-delete { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin: 0.6rem 0; }
+.admin-reset label, .admin-delete label { display: grid; gap: 0.3rem; font-weight: 500; flex: 1 1 240px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-start; margin-top: 0.8rem; }
+.admin-page .form-error { flex-basis: 100%; }

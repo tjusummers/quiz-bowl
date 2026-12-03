@@ -146,3 +146,12 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); box-shadow: 0 
 }
 .read-button:hover, .read-button:focus-visible { border-color: var(--accent); }
 .read-button.reading { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.read-controls { display: inline-flex; gap: 0.35rem; flex: none; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.reader-bar {
+  position: sticky; bottom: 0.75rem; z-index: 5; margin-top: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+  padding: 0.55rem 0.8rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--accent); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+}
+.reader-bar-label { font-size: 0.9rem; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

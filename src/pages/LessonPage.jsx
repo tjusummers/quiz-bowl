@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import DifficultyBadge from '../components/DifficultyBadge.jsx';
 import Markdown from '../components/Markdown.jsx';
-import ReadButton from '../components/ReadButton.jsx';
+import ReadButton, { ReaderBar } from '../components/ReadButton.jsx';
 import { getLesson, getQuestionsForLesson, getSubject } from '../content/index.js';
 import useSectionReader from '../hooks/useSectionReader.js';
 import { answerSpeech, markdownToSpeech, sentence, splitSections } from '../lib/lessonText.js';
@@ -52,6 +52,14 @@ export default function LessonPage() {
       { text: answerSpeech(p.answer, p.acceptable), pause: ANSWER_PAUSE_MS, before: reveal(`${b.id}-${i}`) },
     ]),
   ];
+  const sectionText = (sec) =>
+    sec.title ? `${sentence(sec.title)} ${markdownToSpeech(sec.source)}` : markdownToSpeech(sec.source);
+  const keyFactsText = () => `Key facts to remember. ${(lesson.keyFacts ?? []).map(sentence).join(' ')}`;
+  const wholeLessonSteps = () => [
+    { text: sentence(lesson.title) },
+    ...sections.map((sec) => ({ text: sectionText(sec), pause: 500 })),
+    ...(lesson.keyFacts?.length ? [{ text: keyFactsText(), pause: 500 }] : []),
+  ];
   const allPracticeSteps = () => [
     ...tossups.flatMap((q, i) => tossupSteps(q, i + 1).map((st, j) => (j === 0 && i > 0 ? { ...st, pause: 800 } : st))),
     ...bonuses.flatMap((b) => bonusSteps(b).map((st, j) => (j === 0 ? { ...st, pause: 800 } : st))),
@@ -69,7 +77,18 @@ export default function LessonPage() {
       <header className="page-header">
         <p className="eyebrow">{lesson.topic}</p>
         <h1>{lesson.title}</h1>
-        <DifficultyBadge level={lesson.difficulty} />
+        <div className="header-row">
+          <DifficultyBadge level={lesson.difficulty} />
+          {reader.supported && (
+            <ReadButton
+              reader={reader}
+              id="lesson"
+              label="the whole lesson"
+              text="🔊 Read whole lesson"
+              getSteps={wholeLessonSteps}
+            />
+          )}
+        </div>
       </header>
 
       {sections.map((sec, i) => (
@@ -81,7 +100,7 @@ export default function LessonPage() {
                 reader={reader}
                 id={`section-${i}`}
                 label={`“${sec.title}”`}
-                getSteps={() => [{ text: `${sentence(sec.title)} ${markdownToSpeech(sec.source)}` }]}
+                getSteps={() => [{ text: sectionText(sec) }]}
               />
             </div>
           ) : (
@@ -89,8 +108,8 @@ export default function LessonPage() {
               <ReadButton
                 reader={reader}
                 id={`section-${i}`}
-                label="this part"
-                getSteps={() => [{ text: markdownToSpeech(sec.source) }]}
+                label="the introduction"
+                getSteps={() => [{ text: sectionText(sec) }]}
               />
             </div>
           )}
@@ -106,7 +125,7 @@ export default function LessonPage() {
               reader={reader}
               id="key-facts"
               label="the key facts"
-              getSteps={() => [{ text: `Key facts to remember. ${lesson.keyFacts.map(sentence).join(' ')}` }]}
+              getSteps={() => [{ text: keyFactsText() }]}
             />
           </div>
           <ul>
@@ -156,6 +175,8 @@ export default function LessonPage() {
           ))}
         </section>
       )}
+
+      <ReaderBar reader={reader} />
 
       <nav className="lesson-nav" aria-label="Lesson navigation">
         {prev ? <Link to={`/subject/${subject.id}/lesson/${prev.id}`}>← {prev.title}</Link> : <span />}
